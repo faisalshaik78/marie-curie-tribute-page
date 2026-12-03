@@ -18,6 +18,7 @@ body {
   background: var(--paper);
 }
 :focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
+::selection { color: var(--night); background: var(--glow); }
 .skip-link {
   position: absolute;
   top: 1rem;
@@ -54,7 +55,9 @@ figure.portrait img {
   width: 100%; height: auto; display: block; border-radius: 6px;
   box-shadow: 0 0 0 1px rgba(159,232,200,.5), 0 0 60px rgba(159,232,200,.35);
   background: #16302c; min-height: 320px; object-fit: cover;
+  transition: transform .35s ease, filter .35s ease;
 }
+figure.portrait:hover img { transform: scale(1.015); filter: brightness(1.04); }
 figure.portrait figcaption { font-size: .8rem; opacity: .65; margin-top: .6rem; line-height: 1.4; }
 figure.portrait a { color: var(--glow); }
 
@@ -88,6 +91,8 @@ ol.timeline li::before {
 }
 .year { font-family: var(--serif); font-weight: 700; font-size: 1.6rem; color: var(--glow); display: block; line-height: 1.2; }
 ol.timeline p { max-width: 60ch; opacity: .9; }
+ol.timeline li { transition: padding-left .2s ease; }
+ol.timeline li:hover { padding-left: 1.3rem; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
 .card {
@@ -172,4 +177,8 @@ footer a { color: var(--glow); }
   html { scroll-behavior: auto; }
   .card { transition: none; }
   .card:hover { transform: none; }
+  figure.portrait img { transition: none; }
+  figure.portrait:hover img { transform: none; filter: none; }
+  ol.timeline li { transition: none; }
+  ol.timeline li:hover { padding-left: 1rem; }
 }
