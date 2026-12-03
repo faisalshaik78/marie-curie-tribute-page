@@ -18,6 +18,18 @@ body {
   background: var(--paper);
 }
 :focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
+.skip-link {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10;
+  padding: .65rem 1rem;
+  color: var(--night);
+  background: var(--glow);
+  border-radius: 4px;
+  transform: translateY(-180%);
+}
+.skip-link:focus { transform: translateY(0); }
 
 header {
   background: radial-gradient(ellipse at 75% 40%, rgba(159,232,200,.22), transparent 55%), var(--night);
@@ -78,7 +90,17 @@ ol.timeline li::before {
 ol.timeline p { max-width: 60ch; opacity: .9; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem; }
-.card { background: #fff; border-left: 5px solid var(--copper); padding: 1.4rem 1.4rem 1.5rem; border-radius: 2px; }
+.card {
+  background: #fff;
+  border-left: 5px solid var(--copper);
+  padding: 1.4rem 1.4rem 1.5rem;
+  border-radius: 2px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(14, 29, 27, .09);
+}
 .card h3 { font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; margin-bottom: .5rem; }
 .card p { font-size: .97rem; line-height: 1.6; }
 
@@ -146,4 +168,8 @@ footer a { color: var(--glow); }
   #bio p:first-of-type::first-letter { font-size: 3.4rem; }
   .legacy-wrap { grid-template-columns: 1fr; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card { transition: none; }
+  .card:hover { transform: none; }
+}
